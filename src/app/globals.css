@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
+/* =============================================
+   RAUNAK PARADISE CHS — GLOBAL STYLES
+   Inspired by: 111w57.com minimal luxury
+   ============================================= */
+
+/* Design tokens */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ivory:   #FAF9F7;
+  --stone:   #F5F2EE;
+  --border:  #E8E4DF;
+  --ink:     #111111;
+  --muted:   #888888;
+  --light:   #BBBBBB;
+  --gold:    #C9A052;
+  --dark:    #0A0A0A;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: auto; } /* Lenis handles this */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-inter, "Inter", sans-serif);
+  font-weight: 300;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5,
+.font-serif {
+  font-family: var(--font-cormorant, "Cormorant Garamond", serif);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+::selection { background: var(--gold); color: #fff; }
+
+/* Scrollbar hide utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+/* will-change */
+.will-change-transform { will-change: transform; }
+
+/* =============================================
+   MARQUEE ANIMATION — single direction, slow
+   ============================================= */
+@keyframes marqueeLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* =============================================
+   SECTION DIVIDERS
+   ============================================= */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+}
+
+/* =============================================
+   FOCUS
+   ============================================= */
+*:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
 }
